@@ -1,12 +1,20 @@
 <?php
 
 namespace App\Http\Middleware;
+
+use App\Models\Secret;
 use Closure;
 use Illuminate\Http\Request;
+use Inertia\Middleware;
 
-class DeleteSecretMiddleware{
+class DeleteSecretMiddleware extends Middleware
+{
     public function handle(Request $request, Closure $next)
     {
-        return $next($request);
+        $response = $next($request);
+
+        Secret::whereUri($request->uri())->delete();
+
+        return $response;
     }
 }
