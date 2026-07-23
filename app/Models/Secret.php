@@ -42,6 +42,7 @@ class Secret extends Model
     {
         return [
             'read_at' => 'datetime',
+            'expires_at' => 'datetime',
         ];
     }
 }

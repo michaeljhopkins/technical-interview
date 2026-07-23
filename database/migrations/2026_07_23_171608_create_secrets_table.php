@@ -13,6 +13,7 @@ return new class extends Migration{
             $table->string('uri')->nullable();
             $table->text('message')->nullable();
             $table->dateTime('read_at')->nullable();
+            $table->dateTime('expires_at')->nullable();
             $table->timestamps();
         });
     }
