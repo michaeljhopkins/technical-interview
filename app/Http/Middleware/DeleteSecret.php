@@ -7,7 +7,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
-class DeleteSecretMiddleware extends Middleware
+class DeleteSecret extends Middleware
 {
     public function handle(Request $request, Closure $next)
     {

@@ -27,3 +27,6 @@ Route::middleware([
     Route::post('/secrets', [\App\Http\Controllers\SecretsController::class, 'store'])
         ->name('secrets.store');
 });
+
+Route::get('/secrets/{secret}', [\App\Http\Controllers\SecretsController::class, 'show'])
+    ->middleware(\App\Http\Middleware\DeleteSecret::class);
