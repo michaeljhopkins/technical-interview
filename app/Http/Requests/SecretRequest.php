@@ -9,8 +9,8 @@ class SecretRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'message' => ['required', 'text'],
-            'uri' => ['required', 'unique:secrets,uri'],
+            'message' => ['required', 'string', 'max:5000'],
+            'expires_at' => ['nullable', 'date'],
         ];
     }
 
