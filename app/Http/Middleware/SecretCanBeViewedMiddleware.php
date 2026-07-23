@@ -6,6 +6,7 @@ use App\Models\Secret;
 use Auth;
 use Closure;
 use Illuminate\Http\Request;
+use Log;
 
 class SecretCanBeViewedMiddleware
 {
@@ -18,8 +19,11 @@ class SecretCanBeViewedMiddleware
             (is_null($secret->expires_at) || $secret->expires_at->isFuture()) &&
             ! Auth::user()
         ) {
+            Log::info('Secret successfully viewed');
+            Log::info('Secret ID: ' . $secret->id);
             return $next($request);
         } else {
+            Log::info('Secret cannot be viewed');
             return redirect('/secrets');
         }
     }
