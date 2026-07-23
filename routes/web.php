@@ -29,5 +29,8 @@ Route::middleware([
         ->name('secrets.store');
 });
 
-Route::get('/secrets/{secret}', [\App\Http\Controllers\SecretsController::class, 'show'])
-    ->middleware(\App\Http\Middleware\DeleteSecret::class);
+Route::get('/secrets/{uri}', [\App\Http\Controllers\SecretsController::class, 'show'])
+    ->middleware([
+        \App\Http\Middleware\SecretCanBeViewedMiddleware::class,
+        \App\Http\Middleware\DeleteSecret::class,
+    ]);
