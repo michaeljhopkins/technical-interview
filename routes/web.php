@@ -24,6 +24,7 @@ Route::middleware([
 
     Route::get('/secrets', [\App\Http\Controllers\SecretsController::class, 'index'])
         ->name('secrets.index');
+    Route::get('secrets/create', [App\Http\Controllers\SecretsController::class, 'create']);
     Route::post('/secrets', [\App\Http\Controllers\SecretsController::class, 'store'])
         ->name('secrets.store');
 });
