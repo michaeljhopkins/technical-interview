@@ -6,6 +6,7 @@ use App\Models\Secret;
 use Closure;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Str;
 
 class DeleteSecret extends Middleware
 {
@@ -13,7 +14,9 @@ class DeleteSecret extends Middleware
     {
         $response = $next($request);
 
-        Secret::whereUri($request->uri())->delete();
+        $secret = Secret::whereUri(Str::after($request->uri(), '/secrets/'))->first();
+
+        $secret->delete();
 
         return $response;
     }
